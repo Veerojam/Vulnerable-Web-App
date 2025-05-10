@@ -1,4 +1,4 @@
-Simple web app where the user can:
+Simple web app written in PHP, where the user can:
   - Create an account
   - Log in
   - Upload files
