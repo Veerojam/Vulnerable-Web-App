@@ -5,7 +5,7 @@ services:
       - "8080:80"
     volumes:
       - .:/var/www/html
-      - ./uploads:/var/www/html/uploads
+      - uploads:/var/www/html/uploads
     environment:
       - DB_HOST=db
       - DB_NAME=testdb
@@ -34,4 +34,5 @@ services:
 
 volumes:
   db_data:
+  uploads:
 
