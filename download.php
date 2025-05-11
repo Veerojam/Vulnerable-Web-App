@@ -6,6 +6,7 @@ if (!isset($_SESSION['user_id'])) {
     exit;
 }
 
+// Get db config and connection
 require_once 'config.php';
 $conn = getDBConnection();
 

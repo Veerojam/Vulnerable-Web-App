@@ -6,6 +6,7 @@ if (!isset($_SESSION['user_id'])) {
     exit(json_encode(['success' => false, 'message' => 'Unauthorized']));
 }
 
+// Get db config and connection
 require_once 'config.php';
 $conn = getDBConnection();
 
