@@ -90,7 +90,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <body>
     <form method="POST">
         <div class="welcome-text">
-            <h1>Welcome to our file sharing platform!</h1>
+            <h1>Welcome to our file hosting platform!</h1>
             <p>Please login to continue.</p>
         </div>
         <div class="form-group">
