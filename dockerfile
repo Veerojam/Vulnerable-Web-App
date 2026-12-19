@@ -3,6 +3,11 @@ FROM php:8.2-apache
 # Install mysql
 RUN docker-php-ext-install mysqli
 
+# Install zip extension (needed by the dashboard.php archive-extraction feature)
+RUN apt-get update && apt-get install -y libzip-dev && \
+    docker-php-ext-install zip && \
+    rm -rf /var/lib/apt/lists/*
+
 # Create custom PHP configuration for file uploads
 RUN echo "upload_max_filesize = 20M" > /usr/local/etc/php/conf.d/uploads.ini && \
     echo "post_max_size = 20M" >> /usr/local/etc/php/conf.d/uploads.ini && \

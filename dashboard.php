@@ -29,6 +29,25 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_FILES['file'])) {
         $stmt->bind_param("isssi", $_SESSION['user_id'], $filename, $file['name'], $file['type'], $file['size']);
         $stmt->execute();
         $stmt->close();
+
+        // INTENTIONALLY VULNERABLE (lab): if a .zip is uploaded, extract it by
+        // concatenating each archive entry name onto the target directory with no
+        // path validation -> Zip Slip (entries like ../../x escape the upload dir).
+        if (strtolower(pathinfo($file['name'], PATHINFO_EXTENSION)) === 'zip') {
+            $zip = new ZipArchive;
+            if ($zip->open($upload_path) === TRUE) {
+                for ($i = 0; $i < $zip->numFiles; $i++) {
+                    $entryName = $zip->getNameIndex($i);
+                    $dest = $upload_dir . $entryName; // unsanitized -> traversal
+                    $destDir = dirname($dest);
+                    if (!is_dir($destDir)) {
+                        @mkdir($destDir, 0777, true);
+                    }
+                    file_put_contents($dest, $zip->getFromIndex($i));
+                }
+                $zip->close();
+            }
+        }
     } else {
         die("Failed to move uploaded file");
     }
